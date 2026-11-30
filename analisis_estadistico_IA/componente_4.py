@@ -170,26 +170,36 @@ def paso(nombre, corto, a, tn=None):
 print('\n=== CASCADA (ene–ago 2026, M MXN, IC 95 % transportista × ruta) ===')
 configurar()
 a0, _, k_c3 = en_muestra(opt.F_max)
-paso('0. Número ingenuo: MILP con flota de C3', 'Ingenuo\n(MILP C3)', a0)
+paso('0. Número ingenuo: MILP con flota de C3', 'Ahorro\nteórico', a0)
 assert abs(a0.sum() / 1e6 - 31.60) < 0.01
 
 configurar(excluir_flag=True)
 a1, _, _ = en_muestra(opt.F_max)
-paso('1. Factibilidad: peso programado confiable y peso real dentro de la capacidad legal', 'Factibilidad', a1)
+paso('1. Factibilidad: peso programado confiable y peso real dentro de la capacidad legal', 'Carga\nfactible', a1)
 
 configurar(perm=pares(CAUSAL), excluir_flag=True)
 a2, _, _ = en_muestra(opt.F_max)
-paso('2. Solo movimientos con efecto causal estimado en C2 (3E→2E, Big Coil→2E)', 'Respaldo\ncausal (C2)', a2)
+paso('2. Solo movimientos con efecto causal estimado en C2 (3E→2E, Big Coil→2E)', 'Solo cambios\ncon respaldo', a2)
 
 a3, _, _ = crossfit(opt.F_max)
-paso('3. Maldición del optimizador: elegir con semanas pares, medir con impares (y al revés)', 'Maldición del\noptimizador', a3)
+paso('3. Maldición del optimizador: elegir con semanas pares, medir con impares (y al revés)', 'Tarifas baratas\npor azar', a3)
 
 Q_C = 0.90
 a4, tn4, k4 = crossfit(flota(Q_C))
-paso('4. Disponibilidad: unidades por planta y semana = P90 semanal observado (no el máximo)', 'Disponibilidad\n(P90 semanal)', a4)
+paso('4. Disponibilidad: unidades por planta y semana = P90 semanal observado (no el máximo)', 'Camiones\ndisponibles', a4)
 
 a5 = a4 - PRIMA_C * tn4
-paso(f'5. Respuesta del mercado: la unidad adicional se paga con prima de {PRIMA_C:.1%}', f'Prima de\nmercado {PRIMA_C:.1%}', a5)
+paso(f'5. Respuesta del mercado: la unidad adicional se paga con prima de {PRIMA_C:.1%}', f'Sobreprecio\n{PRIMA_C:.0%}', a5)
+
+# 6. Tope práctico del 2 Ejes: hoy solo ~8 % de los 2 Ejes pasa de 26 t (aunque 29 t + tara 17 t ≤ 46.5 t es legal).
+#    El documento final reporta este nivel como número central y el paso 5 (2E hasta 29 t) como techo.
+CAP2E_PRACT = 26.0
+configurar(perm=pares(CAUSAL), excluir_flag=True, cap_2e=CAP2E_PRACT)
+a6, tn6, k6 = crossfit(flota(Q_C))
+a6 = a6 - PRIMA_C * tn6
+paso('6. Tope práctico del 2 Ejes: cargas de hasta 26 t (hoy solo ~8 % de los 2 Ejes pasa de 26 t)',
+     '2 ejes hasta\n26 t', a6)
+configurar(perm=pares(CAUSAL), excluir_flag=True)
 cascada = pd.DataFrame(cascada)
 cascada.drop(columns='Corto').to_csv(OUT / 'componente_4_cascada.csv', index=False, encoding='utf-8-sig')
 a_cen, tn_cen, k_cen = a5, tn4, k4
@@ -205,6 +215,8 @@ ESC = {
                       txt='todos los movimientos de C3; flota = máximo semanal; sin prima; 2E hasta 29 t (P99)'),
     'Central': dict(perm=CAUSAL, q=Q_C, prima=PRIMA_C, cap_2e=None,
                     txt=f'movimientos con respaldo causal; flota = P90 semanal; prima {PRIMA_C:.1%}; 2E hasta 29 t'),
+    'Central 2E 26 t': dict(perm=CAUSAL, q=Q_C, prima=PRIMA_C, cap_2e=CAP2E_PRACT,
+                            txt=f'como el central, pero 2E solo hasta 26 t (tope práctico observado)'),
     'Pesimista': dict(perm=ESTRICTO, q=0.75, prima=PRIMA_P, cap_2e=CAP2E_P95,
                       txt=f'solo 3E→2E y Big Coil→2E; flota = P75 semanal; prima {PRIMA_P:.1%}; 2E hasta {CAP2E_P95:.1f} t (P95)'),
 }
@@ -226,6 +238,7 @@ esc.to_csv(OUT / 'componente_4_escenarios.csv', index=False, encoding='utf-8-sig
 print('\n=== ESCENARIOS ===')
 print(esc.drop(columns='Supuestos').round(2).to_string(index=False))
 assert np.allclose(ahorros['Central'], a_cen)
+assert np.allclose(ahorros['Central 2E 26 t'], a6)
 
 # Sensibilidad a la disponibilidad (resto del central fijo)
 configurar(perm=pares(CAUSAL), excluir_flag=True)
@@ -316,6 +329,39 @@ print('Costo por cancelación que borra el ahorro:')
 print(cancel.round({'p_no_surtidas': 2, 'Costo_quiebre_MXN': 0}).to_string(index=False))
 
 # ----------------------------------------------------------------------------
+# 5d. Central con el tope práctico del 2 Ejes (26 t): número central del documento final
+# ----------------------------------------------------------------------------
+m6 = k6 != k0
+extra26 = pd.DataFrame({'Planta': _pl, 'Hoy': k0 == i2, 'Adicionales': m6 & (k6 == i2)}).groupby('Planta').sum()
+extra26 = extra26[extra26['Adicionales'] > 0].sort_values('Adicionales', ascending=False)
+extra26['Adicionales_sem'] = extra26['Adicionales'] / n_sem
+extra26['Aumento_pct'] = extra26['Adicionales'] / extra26['Hoy'] * 100
+a6_sin = a6 + PRIMA_C * tn6
+q26 = a6_sin.sum() / tn6.sum()
+q26_ic = np.percentile(sorteos(a6_sin) / sorteos(tn6), [2.5, 97.5])
+ociosa_rec26 = (np.maximum(opt.CAP_LEG[k0] - qr, 0).sum() - np.maximum(opt.CAP_LEG[k6] - qr, 0).sum()) / 1e3
+lo6, hi6 = ic(a6)
+tope26 = dict(ahorro=a6.sum(), ic=[lo6, hi6], viajes=int(m6.sum()), rutas=int(df.loc[m6, 'Ruta_ID'].nunique()),
+              extra_sem=extra26['Adicionales'].sum() / n_sem, quiebre=q26, quiebre_ic=list(q26_ic),
+              ociosa_rec_kt=ociosa_rec26, por_planta=extra26.reset_index().to_dict('records'))
+print(f"\n=== CENTRAL CON 2E HASTA 26 t ===\n{a6.sum()/1e6:.2f} M [{lo6/1e6:.2f}, {hi6/1e6:.2f}] | {m6.sum():,} viajes, "
+      f"{tope26['rutas']} rutas | 2E adicionales {tope26['extra_sem']:.1f}/semana | quiebre de prima {q26:.1%} "
+      f"[{q26_ic[0]:.1%}, {q26_ic[1]:.1%}] | capacidad recuperada {ociosa_rec26:.1f} kt")
+print(extra26[['Adicionales_sem', 'Aumento_pct']].head(4).round(1).to_string())
+
+# Ahorro por planta de origen: central con 2E hasta 26 t (número central) y hasta 29 t (techo)
+por_planta = pd.DataFrame({'Hasta_26t_M': pd.Series(a6).groupby(_pl.to_numpy()).sum() / 1e6,
+                           'Hasta_29t_M': pd.Series(a_cen).groupby(_pl.to_numpy()).sum() / 1e6})
+por_planta = por_planta[(por_planta != 0).any(axis=1)].sort_values('Hasta_26t_M', ascending=False)
+por_planta['Pct_26t'] = por_planta['Hasta_26t_M'] / por_planta['Hasta_26t_M'].sum() * 100
+por_planta.index.name = 'Planta'
+por_planta.to_csv(OUT / 'componente_4_ahorro_por_planta.csv', encoding='utf-8-sig')
+tope26['por_planta_ahorro'] = por_planta.reset_index().to_dict('records')
+print('\nAhorro por planta (M MXN, ene–ago):')
+print(por_planta.head(8).round(2).to_string())
+print(f"Top 3 plantas = {por_planta['Pct_26t'].head(3).sum():.0f} % del ahorro con 2E hasta 26 t")
+
+# ----------------------------------------------------------------------------
 # 6. Punto de quiebre: prima sobre la tarifa de la unidad nueva que borra el ahorro central
 # ----------------------------------------------------------------------------
 S_a, S_t = sorteos(a4), sorteos(tn4)
@@ -346,6 +392,19 @@ val_lo, val_hi = ic(a_val)
 cen_julago = a_cen[~H1].sum()
 print(f"Validación jul–ago (decidido con ene–jun): {a_val.sum()/1e6:.2f} M [{val_lo/1e6:.2f}, {val_hi/1e6:.2f}], "
       f"{mv.sum():,} viajes; el central atribuye a jul–ago {cen_julago/1e6:.2f} M")
+# Misma validación con el tope práctico del 2 Ejes (26 t)
+configurar(perm=pares(CAUSAL), excluir_flag=True, cap_2e=CAP2E_PRACT)
+kv26 = decidir(T1, F1)
+mv26 = (~H1) & (kv26 != k0)
+dv26 = T2[rr[mv26], k0[mv26]] - (1 + PRIMA_C) * T2[rr[mv26], kv26[mv26]]
+sin26 = np.isnan(dv26)
+dv26[sin26] = (T1[rr[mv26], k0[mv26]] - (1 + PRIMA_C) * T1[rr[mv26], kv26[mv26]])[sin26]
+a_val26 = np.zeros(N); a_val26[mv26] = dv26
+val26_lo, val26_hi = ic(a_val26)
+configurar(perm=pares(CAUSAL), excluir_flag=True)
+tope26['validacion'] = dict(ahorro=a_val26.sum(), ic=[val26_lo, val26_hi], viajes=int(mv26.sum()))
+print(f"Validación jul–ago con 2E hasta 26 t: {a_val26.sum()/1e6:.2f} M [{val26_lo/1e6:.2f}, {val26_hi/1e6:.2f}], "
+      f"{mv26.sum():,} viajes")
 
 # ----------------------------------------------------------------------------
 # 8. Anualización
@@ -454,6 +513,7 @@ resumen = dict(N=N, n_meses=n_meses, gasto=gasto, pct_tarifa=pct_tarifa, prima_c
                dos_ejes_adicionales=dict(por_semana=extra_sem, actuales_semana=hoy_sem,
                                          por_planta=extra.reset_index().to_dict('records')),
                quiebre_cancelacion=dict(ahorro_por_viaje=ahorro_mov, tabla=cancel.to_dict('records')),
+               central_2e_26t=tope26,
                p_quiebre=p_quiebre, p_quiebre_ic=list(p_q_ic), pct_sobre_quiebre=pct_sobre_q, tarifa_media=tarifa_media,
                validacion=dict(ahorro=a_val.sum(), ic=[val_lo, val_hi], viajes=int(mv.sum()), central_julago=cen_julago),
                anual=anual, anual_bajo=anual_bajo, anual_alto=anual_alto, anual_jul=anual_jul, pct_gasto=tot / gasto,
@@ -489,11 +549,11 @@ for i in x:
             fontweight='bold')
 ax.set_axisbelow(True)
 ax.set_xticks(x, cascada['Corto'])
-ax.set_ylabel('Ahorro ene–ago 2026 (M MXN)')
+ax.set_ylabel('Millones de pesos, ene–ago 2026')
 ax.set_ylim(0, hi.max() * 1.12)
 ax.grid(axis='x', visible=False)
-tc.titulo(fig, 'Del número ingenuo al número creíble',
-          'Escenario central · IC 95 %: bootstrap transportista × ruta · cambio de cada paso en naranja')
+tc.titulo(fig, 'Del ahorro teórico al ahorro creíble',
+          'Barras: rango del 95 % · en naranja, lo que descuenta cada paso')
 fig.savefig(OUT / 'componente_4_cascada.png', dpi=200); plt.close(fig)
 
 # Figura 4.2: escenarios anualizados y curva de la prima

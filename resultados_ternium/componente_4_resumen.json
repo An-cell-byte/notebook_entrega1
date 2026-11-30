@@ -50,6 +50,13 @@
    "IC_inf_M": 8.262777761276636,
    "IC_sup_M": 25.354509968721054,
    "Viajes": 2206
+  },
+  {
+   "Ajuste": "6. Tope práctico del 2 Ejes: cargas de hasta 26 t (hoy solo ~8 % de los 2 Ejes pasa de 26 t)",
+   "Ahorro_M": 9.104840366751496,
+   "IC_inf_M": 4.390013591215191,
+   "IC_sup_M": 15.66394809042012,
+   "Viajes": 1520
   }
  ],
  "escenarios": [
@@ -78,6 +85,19 @@
    "Anual_inf_M": 12.394166641914953,
    "Anual_sup_M": 38.03176495308158,
    "Pct_gasto": 0.9490467954582797
+  },
+  {
+   "Escenario": "Central 2E 26 t",
+   "Supuestos": "como el central, pero 2E solo hasta 26 t (tope práctico observado)",
+   "Viajes": 1520,
+   "Rutas": 136,
+   "Ahorro_M": 9.104840366751496,
+   "IC_inf_M": 4.390013591215191,
+   "IC_sup_M": 15.66394809042012,
+   "Anual_M": 13.657260550127244,
+   "Anual_inf_M": 6.585020386822787,
+   "Anual_sup_M": 23.49592213563018,
+   "Pct_gasto": 0.5563713986096593
   },
   {
    "Escenario": "Pesimista",
@@ -289,6 +309,183 @@
     "Costo_quiebre_MXN": 7040.275571123985
    }
   ]
+ },
+ "central_2e_26t": {
+  "ahorro": 9104840.366751496,
+  "ic": [
+   4390013.591215191,
+   15663948.090420121
+  ],
+  "viajes": 1520,
+  "rutas": 136,
+  "extra_sem": 42.22222222222222,
+  "quiebre": 0.32055173154328326,
+  "quiebre_ic": [
+   0.25485461242915763,
+   0.3825074777826044
+  ],
+  "ociosa_rec_kt": 9.387000000000059,
+  "por_planta": [
+   {
+    "Planta": "Pesquería",
+    "Hoy": 2256,
+    "Adicionales": 667,
+    "Adicionales_sem": 18.52777777777778,
+    "Aumento_pct": 29.565602836879435
+   },
+   {
+    "Planta": "Churubusco",
+    "Hoy": 926,
+    "Adicionales": 320,
+    "Adicionales_sem": 8.88888888888889,
+    "Aumento_pct": 34.557235421166304
+   },
+   {
+    "Planta": "Juventud",
+    "Hoy": 2191,
+    "Adicionales": 296,
+    "Adicionales_sem": 8.222222222222221,
+    "Aumento_pct": 13.509812870835237
+   },
+   {
+    "Planta": "Largos Apodaca",
+    "Hoy": 3382,
+    "Adicionales": 109,
+    "Adicionales_sem": 3.0277777777777777,
+    "Aumento_pct": 3.2229450029568305
+   },
+   {
+    "Planta": "Guerrero",
+    "Hoy": 1548,
+    "Adicionales": 67,
+    "Adicionales_sem": 1.8611111111111112,
+    "Aumento_pct": 4.328165374677003
+   },
+   {
+    "Planta": "CSI San Luis Potosi",
+    "Hoy": 582,
+    "Adicionales": 20,
+    "Adicionales_sem": 0.5555555555555556,
+    "Aumento_pct": 3.436426116838488
+   },
+   {
+    "Planta": "CSI Apodaca",
+    "Hoy": 83,
+    "Adicionales": 17,
+    "Adicionales_sem": 0.4722222222222222,
+    "Aumento_pct": 20.481927710843372
+   },
+   {
+    "Planta": "CEDI Norte",
+    "Hoy": 83,
+    "Adicionales": 11,
+    "Adicionales_sem": 0.3055555555555556,
+    "Aumento_pct": 13.253012048192772
+   },
+   {
+    "Planta": "Universidad",
+    "Hoy": 579,
+    "Adicionales": 8,
+    "Adicionales_sem": 0.2222222222222222,
+    "Aumento_pct": 1.381692573402418
+   },
+   {
+    "Planta": "Bodega del Toro",
+    "Hoy": 158,
+    "Adicionales": 3,
+    "Adicionales_sem": 0.08333333333333333,
+    "Aumento_pct": 1.89873417721519
+   },
+   {
+    "Planta": "CEDI Mexico",
+    "Hoy": 1641,
+    "Adicionales": 2,
+    "Adicionales_sem": 0.05555555555555555,
+    "Aumento_pct": 0.1218769043266301
+   }
+  ],
+  "por_planta_ahorro": [
+   {
+    "Planta": "Pesquería",
+    "Hasta_26t_M": 3.8089054029825156,
+    "Hasta_29t_M": 6.185083520730718,
+    "Pct_26t": 41.833851551001864
+   },
+   {
+    "Planta": "Juventud",
+    "Hasta_26t_M": 2.6320729582303,
+    "Hasta_29t_M": 4.149784572178201,
+    "Pct_26t": 28.908501985844186
+   },
+   {
+    "Planta": "Churubusco",
+    "Hasta_26t_M": 0.9666954922362897,
+    "Hasta_29t_M": 1.9951117171969432,
+    "Pct_26t": 10.617379913286667
+   },
+   {
+    "Planta": "Largos Apodaca",
+    "Hasta_26t_M": 0.8266197930574728,
+    "Hasta_29t_M": 0.9343814689776512,
+    "Pct_26t": 9.07890484358268
+   },
+   {
+    "Planta": "Guerrero",
+    "Hasta_26t_M": 0.5309743509380589,
+    "Hasta_29t_M": 1.5446691667520758,
+    "Pct_26t": 5.831781003838779
+   },
+   {
+    "Planta": "CSI Apodaca",
+    "Hasta_26t_M": 0.2044999176866455,
+    "Hasta_29t_M": 0.3578261901783204,
+    "Pct_26t": 2.2460571459706844
+   },
+   {
+    "Planta": "CEDI Norte",
+    "Hasta_26t_M": 0.05106439759705153,
+    "Hasta_29t_M": 0.07602790384846586,
+    "Pct_26t": 0.5608489060777538
+   },
+   {
+    "Planta": "Universidad",
+    "Hasta_26t_M": 0.030372430264520217,
+    "Hasta_29t_M": 0.20434210033202552,
+    "Pct_26t": 0.3335855329812526
+   },
+   {
+    "Planta": "CSI San Luis Potosi",
+    "Hasta_26t_M": 0.025732321261571163,
+    "Hasta_29t_M": 0.038414741306896844,
+    "Pct_26t": 0.28262243186095704
+   },
+   {
+    "Planta": "CEDI Mexico",
+    "Hasta_26t_M": 0.020589117699345377,
+    "Hasta_29t_M": 0.030883676549018066,
+    "Pct_26t": 0.22613375819889675
+   },
+   {
+    "Planta": "Bodega del Toro",
+    "Hasta_26t_M": 0.00731418479772651,
+    "Hasta_29t_M": 0.00731418479772651,
+    "Pct_26t": 0.08033292735626651
+   },
+   {
+    "Planta": "CEDI Tuxtla",
+    "Hasta_26t_M": 0.0,
+    "Hasta_29t_M": 0.007008667051469345,
+    "Pct_26t": 0.0
+   }
+  ],
+  "validacion": {
+   "ahorro": 2865465.304186006,
+   "ic": [
+    1011821.7106292229,
+    6112364.168109593
+   ],
+   "viajes": 477
+  }
  },
  "p_quiebre": 0.3282567536525752,
  "p_quiebre_ic": [

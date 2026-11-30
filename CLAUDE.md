@@ -297,3 +297,26 @@
 4. Confirmar hueco de julio con quien entregó los datos.
 5. Rehacer Componente 1 sobre el oro nuevo: Full reales, benchmark por ruta, IC por conglomerado justificado, ventana declarada, sin volumen inventado.
 6. Entender la definición de "mejor" de la Entrega 1 y alinear la línea base.
+
+## 7. Entrega final (comunicar a socios de Ternium; iniciada 2026-11-29)
+- Rúbrica: cerrar, no agregar métodos. Estructura: (1) qué descubrimos, (2) qué tan grande, (3) así lo sabemos (≤2 figuras),
+  (4) qué debería hacer Ternium (responsable y horizonte), (5) dónde podríamos estar equivocados. Modelo al anexo.
+  Cada cifra: unidades de Ternium, rango, redondeo modesto, base declarada; términos técnicos → lo que hacen.
+- DECISIÓN usuario: números moderados = escenario central de C4 (con respaldo causal de C2): ~15.5 M ene–ago [8.3–25.4],
+  ~23 M a ritmo de 12 meses [12–38]; "ritmo", no "anual". Narrativa: "el potencial que se encogió" + "el dato que falta".
+- Entra: supuestos del right-sizing (misma ruta, mismo grupo de producto desde la planta, peso, caja seca, ≥3 %); RF de
+  tarifas + LP como extensión a rutas sin 2E (~1 M jul–ago, NO se suma al central; rutas piloto); paso a paso del piloto.
+- Mediciones propuestas: unidad pedida vs asignada/cancelaciones; 2E adicionales por transportista y planta; carga útil
+  real del 2E (tara y tope 26 vs 29 t); dimensiones de carga y unidades.
+- Pendiente del PDF de E2: C3 sobre oro viejo (55,388 viajes) y tabla 4.1 de C4 con cifras viejas → se corrigen en la final.
+- (2026-11-29) Tope real del 2E: el central (15.5 M) supone 2E hasta 29 t (P99); 1,002 de 2,206 viajes movidos pesan 26–29 t.
+  Con tope 26 t (central de C4, flota P90, prima 6.7 %, crossfit): 9.1 M [4.4–15.7], 1,520 viajes, 136 rutas, +42 2E/sem
+  (Pesquería +18.5 = 30 %, Churubusco +8.9 = 35 %, Juventud +8.2 = 14 %), quiebre prima 32.1 % [25.5–38.3], 9.4 kt,
+  validación jul–ago 2.87 M [1.01–6.11]. 29 t es legal (29 + tara 17 = 46 ≤ 46.5 PBV) pero hoy solo 8 % de 2E pasa 26 t.
+  DECISIÓN: comunicar "entre 9 y 15 M en ocho meses según hasta qué peso cargue el 2E"; regla y piloto a 29 t con registro
+  de rechazos. Rec. 4 nueva: compras cotiza 2E en rutas sin tarifa (extrapolación RF sí cambia la contratación).
+  Ranking de transportistas = otro reto, complementario (qué unidad vs a quién).
+- DECISIÓN (2026-11-29): número CENTRAL del documento final = 9.1 M [4.4–15.7] ene–ago (2E hasta 26 t), ~14 M a ritmo de
+  12 meses [6.6–23.5]; 15.5 M = techo si el 2E acepta 29 t. componente_4.py: paso 6 de la cascada ("Tope práctico 2E 26 t")
+  y escenario "Central 2E 26 t"; resumen.json → central_2e_26t (validación jul–ago 2.87 M [1.01–6.11], 477 viajes).
+  Limitaciones pegadas al número, con 3 niveles: lo que el dato muestra / lo que suponemos / lo que no sabemos.

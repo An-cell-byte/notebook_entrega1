@@ -9,16 +9,18 @@ Viajes cobrados a la tarifa modal (ruta × unidad × transportista): 71.3%
   27.15 M [ 13.91,  46.47] |  3,423 viajes | 3. Maldición del optimizador: elegir con semanas pares, medir con impares (y al revés)
   19.51 M [ 10.58,  31.53] |  2,192 viajes | 4. Disponibilidad: unidades por planta y semana = P90 semanal observado (no el máximo)
   15.53 M [  8.26,  25.35] |  2,206 viajes | 5. Respuesta del mercado: la unidad adicional se paga con prima de 6.7%
+   9.10 M [  4.39,  15.66] |  1,520 viajes | 6. Tope práctico del 2 Ejes: cargas de hasta 26 t (hoy solo ~8 % de los 2 Ejes pasa de 26 t)
                  size        sum
 De       A                      
 3 Ejes   2 Ejes  1515  11.724521
 Big Coil 2 Ejes   691   3.806327
 
 === ESCENARIOS ===
-Escenario  Viajes  Rutas  Ahorro_M  IC_inf_M  IC_sup_M  Anual_M  Anual_inf_M  Anual_sup_M  Pct_gasto
-Optimista    5316    193     30.69     16.80     51.04    46.03        25.20        76.57       1.88
-  Central    2206    155     15.53      8.26     25.35    23.30        12.39        38.03       0.95
-Pesimista    1191    122      5.61      2.51     10.28     8.41         3.76        15.42       0.34
+      Escenario  Viajes  Rutas  Ahorro_M  IC_inf_M  IC_sup_M  Anual_M  Anual_inf_M  Anual_sup_M  Pct_gasto
+      Optimista    5316    193     30.69     16.80     51.04    46.03        25.20        76.57       1.88
+        Central    2206    155     15.53      8.26     25.35    23.30        12.39        38.03       0.95
+Central 2E 26 t    1520    136      9.10      4.39     15.66    13.66         6.59        23.50       0.56
+      Pesimista    1191    122      5.61      2.51     10.28     8.41         3.76        15.42       0.34
 
 Flota por planta × semana (Ahorro_M incluye la prima; Sin_prima_* con su IC 95 %)
  Cuantil  Viajes  Ahorro_M  Sin_prima_M  Sin_prima_inf_M  Sin_prima_sup_M
@@ -51,8 +53,31 @@ Costo por cancelación que borra el ahorro:
            0.3            16427.0
            0.5             7040.0
 
+=== CENTRAL CON 2E HASTA 26 t ===
+9.10 M [4.39, 15.66] | 1,520 viajes, 136 rutas | 2E adicionales 42.2/semana | quiebre de prima 32.1% [25.5%, 38.3%] | capacidad recuperada 9.4 kt
+                Adicionales_sem  Aumento_pct
+Planta                                      
+Pesquería                  18.5         29.6
+Churubusco                  8.9         34.6
+Juventud                    8.2         13.5
+Largos Apodaca              3.0          3.2
+
+Ahorro por planta (M MXN, ene–ago):
+                Hasta_26t_M  Hasta_29t_M  Pct_26t
+Planta                                           
+Pesquería              3.81         6.19    41.83
+Juventud               2.63         4.15    28.91
+Churubusco             0.97         2.00    10.62
+Largos Apodaca         0.83         0.93     9.08
+Guerrero               0.53         1.54     5.83
+CSI Apodaca            0.20         0.36     2.25
+CEDI Norte             0.05         0.08     0.56
+Universidad            0.03         0.20     0.33
+Top 3 plantas = 81 % del ahorro con 2E hasta 26 t
+
 Quiebre de prima: 32.8% [28.5%, 37.1%]; tarifa media de la unidad nueva $26,949; de los 2E cobrados arriba de tarifa, 7.4% superan el quiebre
 Validación jul–ago (decidido con ene–jun): 4.68 M [2.12, 8.33], 625 viajes; el central atribuye a jul–ago 3.87 M
+Validación jul–ago con 2E hasta 26 t: 2.87 M [1.01, 6.11], 477 viajes
          Ahorro_M  Viajes_cambiados  Viajes  Gasto_M  Pct_gasto
 2026-01      2.21               271    6817   188.18       1.18
 2026-02      1.76               205    7413   200.82       0.88
