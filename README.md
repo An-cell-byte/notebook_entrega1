@@ -41,8 +41,10 @@ data/oro_v2/viajes_foraneos_oro.csv            (ORO v2) + rechazados, rutas pend
    ├─▶ componente_3.ipynb   → comparación de enfoques (actual, heurística, MILP, consolidación) y casos raros
    ├─▶ componente_4.py      → ahorro creíble: cascada de supuestos, escenarios, anualización y piloto
    │                          └─▶ resultados_ternium/componente_4_*
-   └─▶ componente_5.ipynb   → 20 viajes de Nuevo León con acción, ahorro [IC], condición y confianza
-                              └─▶ resultados_ternium/componente_5_*
+   ├─▶ componente_5.ipynb   → 20 viajes de Nuevo León con acción, ahorro [IC], condición y confianza
+   │                          └─▶ resultados_ternium/componente_5_*
+   └─▶ componente_6.ipynb   → Random Forest que recomienda la unidad para un origen, destino y peso
+                              └─▶ resultados_ternium/componente_6_*
 ```
 
 ---
@@ -76,6 +78,7 @@ Los datos de `data/oro_v2/` ya están en el repo, así que **no hace falta corre
 3. [componente_3.ipynb](analisis_estadistico_IA/componente_3.ipynb)
 4. `python analisis_estadistico_IA/componente_4.py`. Escribe tablas, figuras, `componente_4_salida.txt` y `componente_4_documento.html` en `resultados_ternium/`.
 5. [componente_5.ipynb](analisis_estadistico_IA/componente_5.ipynb) (~20 s). No depende de las salidas de C4: repite su escenario central con las mismas reglas y verifica que dé las mismas cifras.
+6. [componente_6.ipynb](analisis_estadistico_IA/componente_6.ipynb) (~6 min). Tampoco depende de las salidas de C4: repite su escenario central y verifica las cifras.
 
 Los notebooks viven en `analisis_estadistico_IA/`, pero `data/`, `config/` y `resultados_ternium/` están en la raíz. Por eso la primera celda de cada notebook cambia el directorio de trabajo a la raíz y agrega `analisis_estadistico_IA/` y `data_processing/` al path de Python. Los scripts (`componente_4.py` y los de `data_processing/`) hacen lo mismo, así que se pueden correr desde cualquier carpeta.
 
@@ -175,8 +178,8 @@ poetry run python data_processing/etl_oro.py --plata data/plata/viajes_foraneos_
 
 | Archivo | Función |
 |---|---|
-| [ternium_comun.py](analisis_estadistico_IA/ternium_comun.py) | Carga del universo (`cargar_universo`), mapeo de familias a unidades, taras y capacidades (`capacidades`), bootstrap de dos vías transportista × ruta (`bootstrap_conglomerados`) y estilo de figuras. Lo usan C2, C3 y C4. **C1 tiene su propia copia** de estas definiciones: si cambian, hay que actualizar ambos. |
-| [componente_3_optimizacion.py](analisis_estadistico_IA/componente_3_optimizacion.py) | Optimizador de right-sizing (tarifas de referencia, factibilidad y MILP por semana). Es una copia de la sección 6 de `componente_2.ipynb` y lo usan C3 y C4. Si cambian las reglas del MILP, hay que actualizar ambos. |
+| [ternium_comun.py](analisis_estadistico_IA/ternium_comun.py) | Carga del universo (`cargar_universo`), mapeo de familias a unidades, taras y capacidades (`capacidades`), bootstrap de dos vías transportista × ruta (`bootstrap_conglomerados`) y estilo de figuras. Lo usan C2 a C6. **C1 tiene su propia copia** de estas definiciones: si cambian, hay que actualizar ambos. |
+| [componente_3_optimizacion.py](analisis_estadistico_IA/componente_3_optimizacion.py) | Optimizador de right-sizing (tarifas de referencia, factibilidad y MILP por semana). Es una copia de la sección 6 de `componente_2.ipynb` y lo usan C3 a C6. Si cambian las reglas del MILP, hay que actualizar ambos. |
 
 El Componente 2 también importa `clave()` de `distancias_v2.py` (que usa `norm()` de `etl_oro.py`) y lee `config/*.csv` y `data/distancias_v2/cache_geocodificacion.csv` para obtener las coordenadas de plantas y destinos.
 
@@ -189,6 +192,7 @@ El Componente 2 también importa `clave()` de `distancias_v2.py` (que usa `norm(
 | [componente_3.ipynb](analisis_estadistico_IA/componente_3.ipynb) | Comparación de enfoques y casos raros. [Detalle](#componente-3-comparación-de-enfoques-y-casos-raros). |
 | [componente_4.py](analisis_estadistico_IA/componente_4.py) | Ahorro creíble y piloto. [Detalle](#componente-4-cuánto-ganaría-ternium-realmente). |
 | [componente_5.ipynb](analisis_estadistico_IA/componente_5.ipynb) | Veinte acciones concretas en Nuevo León. [Detalle](#componente-5-veinte-acciones-concretas-en-nuevo-león). |
+| [componente_6.ipynb](analisis_estadistico_IA/componente_6.ipynb) | Modelo que recomienda la unidad de cada carga. [Detalle](#componente-6-modelo-que-recomienda-la-unidad-de-cada-carga). |
 
 ### Configuración y datos
 
@@ -201,7 +205,7 @@ El Componente 2 también importa `clave()` de `distancias_v2.py` (que usa `norm(
 | `config/plantas.csv`, `config/destinos_canonicos.csv` | Ciudad y estado de cada planta (20) y nombre limpio, estado y tipo de cada destino (524), revisados a mano. Son la fuente para geocodificar. Los `*.bak.csv` son respaldos que deja `distancias_v2.py`. |
 | `data/distancias_v2/` | Catálogo de distancias, caché de geocodificación y de rutas, `geocoding_revisar.csv`, `rutas_ratio_dudoso.csv` y `reporte_distancias.json`. |
 | `data/oro_v2/` | Salidas de `etl_oro.py` (ver arriba). |
-| `resultados_ternium/componente_4_*`, `componente_5_*` | Salidas de `componente_4.py` y `componente_5.ipynb` (`componente_5_viajes.csv` y `.png`). El resto de esa carpeta son salidas del análisis exploratorio. |
+| `resultados_ternium/componente_4_*`, `componente_5_*`, `componente_6_*` | Salidas de `componente_4.py`, `componente_5.ipynb` (`componente_5_viajes.csv` y `.png`) y `componente_6.ipynb` (`componente_6_predicciones.csv` y `componente_6_ahorro.png`). El resto de esa carpeta son salidas del análisis exploratorio. |
 
 ### Documentación
 
@@ -227,7 +231,7 @@ El pipeline v1 (`data_engineer.py`, `imputación_rutas_capa_oro.ipynb`, `fix_kil
 
 ## Universo y convenciones comunes
 
-Los cinco componentes trabajan sobre el **mismo universo**: **58,275 viajes** (81 % de la ventana, 1.67 Mt) en seis unidades.
+Los seis componentes trabajan sobre el **mismo universo**: **58,275 viajes** (81 % de la ventana, 1.67 Mt) en seis unidades.
 
 | Unidad | Familias incluidas | Carga útil para el análisis |
 |---|---|---|
@@ -349,7 +353,54 @@ Convierte el ahorro creíble en acciones viaje por viaje. Misma ventana (ene–a
 - Los 20 viajes ahorran **$0.42 M** ($16,000–$33,000 cada uno; $0.35 M con prima del 12.7 %). Sus 20 rutas suman 235 viajes iguales y **4.66 M MXN**: la acción es por ruta.
 - 19 son 3 ejes → 2 ejes (sobre todo hacia Mexicali, Tijuana y Hermosillo) y 1 es Big Coil → 2 ejes. Confianza: 3 altos, 14 medios y 3 bajos; los riesgos más comunes son la flota al tope (11) y el peso arriba de 26.4 t (10).
 
-**Las cifras de los componentes no se suman.** Son estimaciones del mismo ahorro con supuestos cada vez más estrictos: C1 (38.5 M, peso real, sin límite de flota) → C2 y C3 (31.6 M, peso programado, con flota) → C4 (15.5 M central, con respaldo causal, disponibilidad realista y prima de mercado). C5 no es otra estimación: desglosa en acciones una parte del central de C4. El simulador de C2 (5.5 M) cubre solo jul–ago.
+## Componente 6: modelo que recomienda la unidad de cada carga
+
+[componente_6.ipynb](analisis_estadistico_IA/componente_6.ipynb), resultados en `resultados_ternium/componente_6_predicciones.csv` y `componente_6_ahorro.png`
+
+Random Forest de clasificación que, con **origen, destino y peso programado**, recomienda 2 ejes, 3 ejes o Big Coil. La carga siempre cabe en la unidad recomendada y el ahorro solo cuenta los cambios con respaldo causal (3 ejes → 2 ejes y Big Coil → 2 ejes).
+
+| Sección | Qué hace |
+|---|---|
+| 1. Datos de C4 | Repite el escenario central de C4 viaje por viaje y verifica 2,206 viajes y 15.53 M. |
+| 2. Etiqueta | La unidad que convenía pedir: 2 ejes si la carga cabe y su tarifa con prima de 6.7 % es al menos 3 % menor; si no, la actual. Sin tope de flota, que depende de los demás viajes de la semana. 53,289 viajes. |
+| 3. Modelo y validación | *Target encoding* de origen y destino. Ajusta con ene–may, elige hiperparámetros en junio por ahorro neto (24 combinaciones) y reentrena con ene–jun. Descarta toda unidad donde el peso no cabe. |
+| 4. Resultados en jul–ago | Contra pedir siempre 2 ejes, una tabla de tarifas sin modelo y la mejor decisión posible; sin y con flota P90, con IC transportista × ruta. |
+| 5. Rutas nunca vistas | Validación cruzada que oculta rutas completas y comparación con gradient boosting, árbol y regresión logística. |
+| 6. Columnas candidatas | Cuánto aportaría cada columna de C4 no incluida. Propuesta, sin adoptar. |
+| 7. Modelo final | `recomendar(destino, peso_t, origen)` devuelve unidad, probabilidad, ahorro esperado y avisos. `busca(texto)` da el nombre exacto de un destino. |
+
+**Resultados principales (jul–ago, decidido con ene–jun)**
+
+- Ninguna carga queda en una unidad donde no cabe. Coincide con la mejor decisión en el **96.7 % [94.6–98.3]** de los viajes.
+- Ahorro neto de la prima: **7.4 M MXN [3.1–13.2]** sin tope de flota (98 % de lo posible) y **4.7 M [2.0–8.5] con flota P90**, en línea con la validación de C4 (4.7 M).
+- Supera a la tabla de tarifas sin modelo en 0.29 M [0.03–0.81] con flota.
+- En rutas ocultas ahorra 20.3 M [8.3–38.6] de 24.6 M posibles (ene–ago, sin flota), con 0.9 M de pérdidas contra 4.1 M de pedir siempre 2 ejes.
+- **Límites:** 146 de los 1,209 cambios no tienen tarifa para verificarse; la disponibilidad se confirma aparte; el modelo no ve el producto.
+- **Columna propuesta:** `Kilometros_Ruta` (mejora un poco la precisión en rutas conocidas y nuevas). Pendiente de decidir.
+
+## Por qué se usó Random Forest en los tres modelos
+
+Los tres modelos del proyecto usan Random Forest (RF):
+
+| Modelo | Qué predice | Resultado fuera de muestra (julio–agosto) | Alternativas comparadas |
+|---|---|---|---|
+| **1. Elección de unidad** (C2, sección 5) | La unidad que Ternium asigna hoy | Exactitud 94.5 % [91.4–96.8] | Gradient boosting: 94.9 %; diferencia +0.4 pp [−0.7, +2.1], un empate. Log-loss 0.156 contra 0.180 del RF |
+| **2. Tarifas** (C2, sección 8) | El log del costo por ruta y unidad | R² 0.952; error típico de 6 % con tarifa previa y 11 % sin ella | Ninguna |
+| **3. Unidad recomendada** (C6) | La unidad que conviene pedir | Exactitud 96.7 % [94.6–98.3]; ahorro de 7.4 M sin tope de flota y 4.7 M con flota | Ahorro sin tope de flota: gradient boosting 7.1 M, árbol 7.1 M, regresión logística 5.3 M |
+
+**Por qué RF:**
+
+1. **El problema tiene umbrales e interacciones.** La unidad depende de si el peso rebasa la capacidad (~29 t en 2 ejes) y de la tarifa de cada ruta: el mismo peso conviene en 2 ejes en una ruta y en 3 ejes en otra. Los árboles captan esos cortes sin escribirlos. La regresión logística, lineal, pierde 2.1 M de ahorro y 7 puntos de exactitud en el modelo 3.
+2. **Promediar árboles da estabilidad.** Hay rutas con pocos viajes y cobros extremos; un solo árbol se ajusta a ellos. En el modelo 3, el RF ahorra más que el árbol en las tres pruebas, aunque por poco en rutas ocultas (20.3 contra 20.2 M).
+3. **Necesita poco ajuste.** En el modelo 3, 24 combinaciones de hiperparámetros dieron en junio entre 3.47 y 3.65 M. Con una sola validación temporal, eso reduce el riesgo de sobreajustar la selección.
+4. **Da probabilidades utilizables.** El modelo 1 las usa para sortear la política actual en el simulador y marcar viajes atípicos; el 3, para pasar a la siguiente unidad cuando la carga no cabe.
+5. **Sirve para clasificar y para estimar, sin escalar variables y con faltantes.** Usar una sola familia en los tres modelos facilita explicarlos y compararlos; en C2 admite kilómetros faltantes sin imputarlos.
+
+**Lo que no se afirma.** El RF no es el mejor en todo: empata con el gradient boosting en el modelo 1 (que además tiene mejor log-loss) y, en el 3, su ventaja sobre el boosting (0.26 M en julio–agosto, 0.5 M en rutas ocultas) no se probó con un intervalo. En rutas ocultas el boosting acierta más (91.7 % contra 89.7 %), aunque con más pérdidas (1.4 contra 0.9 M). Los competidores del modelo 3 se corrieron sin ajuste fino. Los hiperparámetros del RF se eligieron por ahorro en junio. El RF tampoco extrapola fuera de los pesos y tarifas observados: por eso el modelo 2 exige que el ahorro supere su error y el 3 marca como no verificable lo que no tiene tarifa.
+
+---
+
+**Las cifras de los componentes no se suman.** Son estimaciones del mismo ahorro con supuestos cada vez más estrictos: C1 (38.5 M, peso real, sin límite de flota) → C2 y C3 (31.6 M, peso programado, con flota) → C4 (15.5 M central, con respaldo causal, disponibilidad realista y prima de mercado). C5 no es otra estimación: desglosa en acciones una parte del central de C4. El simulador de C2 (5.5 M) cubre solo jul–ago. C6 tampoco es otra estimación: aprende la regla de C4 y sus cifras de jul–ago son una prueba del modelo.
 
 ---
 

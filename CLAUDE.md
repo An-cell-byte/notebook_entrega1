@@ -272,6 +272,12 @@
   regenerar con `python data_processing/etl_oro.py ...`.
 - `borrador_entrega2_reto.docx` se sacó del repo (queda local, sin versionar).
 
+## 4p. Componente 6 — modelo que recomienda la unidad (2026-11-29)
+- `componente_6.ipynb`: RF de clasificación (2E/3E/Big Coil) con origen, destino y peso; etiqueta = regla de C4 con la prima en la decisión y
+  sin tope de flota. Capacidad garantizada. Jul–ago: exactitud 96.7% [94.6–98.3]; 7.4 M [3.1–13.2] sin flota, 4.7 M [2.0–8.5] con flota P90.
+- Decidido con junio y rutas ocultas: sin columna Ruta_ID (falla en rutas nuevas) y sin candado económico (resta ahorro; queda como aviso).
+- PENDIENTE usuario: ¿agregar `Kilometros_Ruta`? Justificación del RF en README y en C5 sección 8.
+
 ## 5. Estado del código (carpeta `etl/`)
 - `etl_oro.py` (ETL v2) + `test_etl.py`. `distancias_v2.py` + `test_distancias.py` (17 pruebas totales, pasan).
 - Orden: ETL → `distancias_v2.py --solo-tablas` (llenar plantas/destinos) → `distancias_v2.py` → ETL con `--catalogo catalogo_distancias_v2.csv`.
