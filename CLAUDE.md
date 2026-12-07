@@ -282,8 +282,9 @@
   las salidas de C4, pero al citarlos hay que decir que parten del techo de 15.5 M.
 
 ## 4q. Estado del repositorio (2026-12-07)
-- `master` local integra `origin/Ian` (C4 con tope 26 t, C5) y `origin/SBR` (C6) en el merge 74f4d8e, aún sin subir.
-  `origin/main` va 48 commits atrás. `origin/Hector` tiene 2 merges viejos de Andres que borrarían el CSV de Detalles: no integrar.
+- Versión integrada: commit 50f2903 ("Final project"), en las ramas locales `Ian` y `SBR2` y subida como `origin/SBR2`.
+  Contiene `origin/Ian` (C4 con tope 26 t, C5), `origin/SBR` (C6) y la actualización de README/CLAUDE.md. `origin/Ian` va
+  3 commits atrás de la integrada y `origin/main` 49 (ninguna tiene nada que falte en SBR2). `origin/Hector` tiene 2 merges viejos de Andres que borrarían el CSV de Detalles: no integrar.
 - README actualizado con el paso 6 de la cascada de C4, el escenario "Central 2E 26 t" y el 9.1 M como central del documento final.
 
 ## 5. Estado del código (hoy en `data_processing/`; antes carpeta `etl/`)
@@ -312,7 +313,7 @@
 6. ~~Entender la definición de "mejor" de la Entrega 1~~ (hecho: right-sizing, sección 1 y 1b).
 7. Confirmar con Ternium la carga útil real del 2E (tara; tope 26 vs 29 t): mueve el central entre 9.1 y 15.5 M.
 8. Decidir si C6 agrega `Kilometros_Ruta`.
-9. Subir `master` (merge 74f4d8e) al remoto.
+9. ~~Subir la versión integrada~~ (hecho: `origin/SBR2`). Falta decidir si se lleva a `main` (y a `Ian`).
 
 ## 7. Entrega final (comunicar a socios de Ternium; iniciada 2026-11-29)
 - Rúbrica: cerrar, no agregar métodos. Estructura: (1) qué descubrimos, (2) qué tan grande, (3) así lo sabemos (≤2 figuras),
