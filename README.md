@@ -323,13 +323,16 @@ Parte del número ingenuo (MILP de C3, 31.6 M) y lo reduce paso a paso con supue
 | 2. Solo movimientos con efecto causal estimado en C2 (3E→2E, Big Coil→2E) | 27.4 [14.0–46.6] | 3,503 |
 | 3. Maldición del optimizador: decidir con semanas pares y medir con impares (y al revés) | 27.2 [13.9–46.5] | 3,423 |
 | 4. Disponibilidad: unidades por planta y semana = P90 semanal (no el máximo) | 19.5 [10.6–31.5] | 2,192 |
-| 5. Respuesta del mercado: la unidad adicional se paga con prima de 6.7 % | **15.5 [8.3–25.4]** | 2,206 |
+| 5. Respuesta del mercado: la unidad adicional se paga con prima de 6.7 % | 15.5 [8.3–25.4] | 2,206 |
+| 6. Tope práctico del 2 ejes: cargas de hasta 26 t (hoy solo ~8 % de los 2 ejes pasa de 26 t) | **9.1 [4.4–15.7]** | 1,520 |
 
-- **Movimientos del central:** 3 ejes → 2 ejes 11.7 M (1,515 viajes) y Big Coil → 2 ejes 3.8 M (691). Big Coil → 3 ejes ya no cuenta como causal (C2: con el mismo transportista el efecto es −0.8 %).
-- **Escenarios:** optimista 30.7 M, **central 15.5 M** y pesimista 5.6 M en ene–ago (0.3–1.9 % del gasto). Anualizado (×12/8): central **23.3 M [12.4–38.0]**. Es la única anualización del proyecto y depende de que sep–dic se comporte como ene–ago.
-- **Disponibilidad:** los extremos (siempre disponible; solo si la unidad salió de la planta esa semana o ese día) dan ~31 M sin prima. El central exige ~61 viajes de 2 ejes adicionales por semana sobre ~380 actuales (+16 %).
-- **Punto de quiebre:** el ahorro desaparece si la unidad nueva se paga con una prima de **32.8 % [28.5–37.1]**.
-- **Validación fuera de muestra** (decide con ene–jun, mide jul–ago): 4.7 M [2.1–8.3].
+- **Número central del documento final: 9.1 M MXN [4.4–15.7] en ene–ago** (2 ejes hasta 26 t), ~13.7 M [6.6–23.5] a ritmo de 12 meses. Los **15.5 M** del paso 5 son el techo si el 2 ejes acepta cargas de hasta 29 t (P99; legal: 29 + 17 de tara = 46 ≤ 46.5 t de PBV). Se comunica como "entre 9 y 15 M en ocho meses, según hasta qué peso cargue el 2 ejes".
+- **Movimientos (paso 5, 2 ejes hasta 29 t):** 3 ejes → 2 ejes 11.7 M (1,515 viajes) y Big Coil → 2 ejes 3.8 M (691). Big Coil → 3 ejes ya no cuenta como causal (C2: con el mismo transportista el efecto es −0.8 %). De los 2,206 viajes movidos, 1,002 pesan 26–29 t.
+- **Escenarios:** optimista 30.7 M, central (29 t) 15.5 M, **central 2 ejes 26 t 9.1 M** y pesimista 5.6 M en ene–ago (0.3–1.9 % del gasto). Anualizado (×12/8): central (29 t) 23.3 M [12.4–38.0]; central 26 t **13.7 M [6.6–23.5]**. Es la única anualización del proyecto y depende de que sep–dic se comporte como ene–ago.
+- **Central con 26 t, en detalle:** 136 rutas; exige ~42 viajes de 2 ejes adicionales por semana (Pesquería +18.5 = +30 %, Churubusco +8.9 = +35 %, Juventud +8.2 = +14 %); recupera 9.4 kt de capacidad ociosa; el ahorro desaparece con una prima de **32.1 % [25.5–38.3]**; validación fuera de muestra (jul–ago) 2.87 M [1.01–6.11], 477 viajes. Ahorro por planta en `componente_4_ahorro_por_planta.csv` (Pesquería 3.8 M, Juventud 2.6 M y Churubusco 1.0 M con 26 t).
+- **Disponibilidad:** los extremos (siempre disponible; solo si la unidad salió de la planta esa semana o ese día) dan ~31 M sin prima. El central con 29 t exige ~61 viajes de 2 ejes adicionales por semana sobre ~380 actuales (+16 %).
+- **Punto de quiebre (29 t):** el ahorro desaparece si la unidad nueva se paga con una prima de 32.8 % [28.5–37.1].
+- **Validación fuera de muestra** (decide con ene–jun, mide jul–ago): 4.7 M [2.1–8.3] con 29 t; 2.87 M [1.01–6.11] con 26 t.
 - **Consolidación con ventanas más amplias:** mismo día 0.7 M, misma semana 2.1 M, mismo mes 3.5 M.
 - **Piloto propuesto:** ~1,150 viajes por grupo (78 bloques ruta × semana), unas **16 semanas**. Las 10 rutas principales concentran el 49 % del ahorro central, empezando por Pesquería → San Luis Potosí y Pesquería → Altamira.
 
@@ -400,14 +403,14 @@ Los tres modelos del proyecto usan Random Forest (RF):
 
 ---
 
-**Las cifras de los componentes no se suman.** Son estimaciones del mismo ahorro con supuestos cada vez más estrictos: C1 (38.5 M, peso real, sin límite de flota) → C2 y C3 (31.6 M, peso programado, con flota) → C4 (15.5 M central, con respaldo causal, disponibilidad realista y prima de mercado). C5 no es otra estimación: desglosa en acciones una parte del central de C4. El simulador de C2 (5.5 M) cubre solo jul–ago. C6 tampoco es otra estimación: aprende la regla de C4 y sus cifras de jul–ago son una prueba del modelo.
+**Las cifras de los componentes no se suman.** Son estimaciones del mismo ahorro con supuestos cada vez más estrictos: C1 (38.5 M, peso real, sin límite de flota) → C2 y C3 (31.6 M, peso programado, con flota) → C4 (15.5 M con respaldo causal, disponibilidad realista y prima de mercado; **9.1 M** si además el 2 ejes carga solo hasta 26 t, que es el número central del documento final). C5 no es otra estimación: desglosa en acciones una parte del escenario de 15.5 M de C4 (2 ejes hasta 29 t), igual que C6; ambos se anclan en ese escenario y no en el de 26 t. El simulador de C2 (5.5 M) cubre solo jul–ago. C6 tampoco es otra estimación: aprende la regla de C4 y sus cifras de jul–ago son una prueba del modelo.
 
 ---
 
 ## Notas y limitaciones
 
 - **Capacidades provisionales.** Las taras son un supuesto dentro de 14–17 t. Falta la tara real del Full y del Torton, y `capacidades_config.csv` tiene `Verificado_NOM012 = False`.
-- **Techo de ~26 t en 2 ejes.** Las unidades de 2 ejes casi nunca cargan más de ~26 t, aunque la ley permitiría ~31–32 t. Si es una restricción real, el ahorro baja (en C1, con capacidad P95: 27.8 M en lugar de 38.5 M). Está entre las preguntas para Ternium.
+- **Techo de ~26 t en 2 ejes.** Las unidades de 2 ejes casi nunca cargan más de ~26 t, aunque la ley permitiría ~31–32 t. Hoy solo ~8 % de los 2 ejes pasa de 26 t. Si es una restricción real, el ahorro baja: en C1, con capacidad P95, 27.8 M en lugar de 38.5 M; en C4, 9.1 M en lugar de 15.5 M (paso 6 de la cascada). Falta confirmar con Ternium la carga útil real del 2 ejes (tara y tope de 26 contra 29 t); el piloto propone probar 29 t con registro de rechazos.
 - **Solo hay peso.** No hay datos de volumen, largo ni producto. La compatibilidad producto–unidad se aproxima con la ruta y las unidades que ya la operan.
 - **Las tarifas históricas no son ofertas.** El ahorro supone que el transportista cobraría la tarifa observada y que hay unidades disponibles. C4 cuantifica ambos supuestos.
 - **`FECHA_VIAJE_FINALIZADO` no es la llegada física** (en 37 % de los casos la placa sale a otro viaje antes de esa fecha). Los ciclos se reconstruyen solo con fechas de egreso.

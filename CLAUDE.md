@@ -1,4 +1,4 @@
-# Proyecto Ternium – Bitácora (actualizada 2026-11-10)
+# Proyecto Ternium – Bitácora (actualizada 2026-12-07)
 
 > Este archivo es la memoria del proyecto. Se actualiza en cada hito. En una conversación nueva con Claude, adjúntalo
 > (o ponlo como `CLAUDE.md` en la raíz del repo) antes de pedir nada.
@@ -277,9 +277,17 @@
   sin tope de flota. Capacidad garantizada. Jul–ago: exactitud 96.7% [94.6–98.3]; 7.4 M [3.1–13.2] sin flota, 4.7 M [2.0–8.5] con flota P90.
 - Decidido con junio y rutas ocultas: sin columna Ruta_ID (falla en rutas nuevas) y sin candado económico (resta ahorro; queda como aviso).
 - PENDIENTE usuario: ¿agregar `Kilometros_Ruta`? Justificación del RF en README y en C5 sección 8.
+- OJO (2026-12-07): C5 y C6 se anclan en el escenario "Central" de C4 con 2E hasta 29 t (2,206 viajes, 15.53 M) y lo verifican;
+  NO en el central del documento final (9.1 M, 2E hasta 26 t). Las comprobaciones siguen pasando porque ese escenario sigue en
+  las salidas de C4, pero al citarlos hay que decir que parten del techo de 15.5 M.
 
-## 5. Estado del código (carpeta `etl/`)
-- `etl_oro.py` (ETL v2) + `test_etl.py`. `distancias_v2.py` + `test_distancias.py` (17 pruebas totales, pasan).
+## 4q. Estado del repositorio (2026-12-07)
+- `master` local integra `origin/Ian` (C4 con tope 26 t, C5) y `origin/SBR` (C6) en el merge 74f4d8e, aún sin subir.
+  `origin/main` va 48 commits atrás. `origin/Hector` tiene 2 merges viejos de Andres que borrarían el CSV de Detalles: no integrar.
+- README actualizado con el paso 6 de la cascada de C4, el escenario "Central 2E 26 t" y el 9.1 M como central del documento final.
+
+## 5. Estado del código (hoy en `data_processing/`; antes carpeta `etl/`)
+- `etl_oro.py` (ETL v2) y `distancias_v2.py`. Las pruebas (`test_etl.py`, `test_distancias.py`, 17 en total) no están en el repo.
 - Orden: ETL → `distancias_v2.py --solo-tablas` (llenar plantas/destinos) → `distancias_v2.py` → ETL con `--catalogo catalogo_distancias_v2.csv`.
 - Reporte de calidad inicial (ETL v2 sobre plata): 45,266 viajes con km confiable, 22,491 sin km, 4,210 sospechosos; 421 exceden capacidad.
 - **Estado al 2026-11-10 (tarde)**: `distancias_v2.py` terminado. Se corrigieron typos en config (`plantas.csv`: Apocada→Apodaca;
@@ -289,7 +297,6 @@
 - Factor carretera calibrado: 1.252 (1,534 rutas OSRM).
 - Rutas a Baja California Sur (Los Cabos, Cd. Constitución; 29 viajes): OSRM da ~3,300–4,200 km por tierra vía Mexicali
   (ratio 2.8–3.7). Si en la práctica cruzan en ferry (Topolobampo/Mazatlán→La Paz), los km reales son mucho menores. POR DECIDIR.
-- Los archivos `test_etl.py` / `test_distancias.py` NO están en el repo (no se encontraron).
 - (2026-11-12) `etl_oro.py` había perdido lógica (editado 18:07 del 10-nov, después de generar oro_v2). Reconstruido y
   VERIFICADO: reproduce data/oro_v2 exacto (todas las columnas y archivos auxiliares). Reglas: Flag_Discrepancia_Peso =
   |programado − real| > 1,000 kg; Es_Multidestino = ',' en destino; Es_Region = '+'; Km_Estimado = fuente estimado_haversine
@@ -301,8 +308,11 @@
 2. Capacidad de Plataforma larga 40 pies; verificar capacidades contra NOM-012; revisar 421 viajes con `Excede_Capacidad`.
 3. Revisar `Flag_Discrepancia_Peso` (pesos programados de 72 t, etc.).
 4. Confirmar hueco de julio con quien entregó los datos.
-5. Rehacer Componente 1 sobre el oro nuevo: Full reales, benchmark por ruta, IC por conglomerado justificado, ventana declarada, sin volumen inventado.
-6. Entender la definición de "mejor" de la Entrega 1 y alinear la línea base.
+5. ~~Rehacer Componente 1 sobre el oro nuevo~~ (hecho, secciones 4c–4g).
+6. ~~Entender la definición de "mejor" de la Entrega 1~~ (hecho: right-sizing, sección 1 y 1b).
+7. Confirmar con Ternium la carga útil real del 2E (tara; tope 26 vs 29 t): mueve el central entre 9.1 y 15.5 M.
+8. Decidir si C6 agrega `Kilometros_Ruta`.
+9. Subir `master` (merge 74f4d8e) al remoto.
 
 ## 7. Entrega final (comunicar a socios de Ternium; iniciada 2026-11-29)
 - Rúbrica: cerrar, no agregar métodos. Estructura: (1) qué descubrimos, (2) qué tan grande, (3) así lo sabemos (≤2 figuras),
